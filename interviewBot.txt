@@ -1,0 +1,40 @@
+Project Tech Stack
+🎯 Frontend (User Interface)
+HTML5: Structure of your pages (index.html, questions.html, report.html)
+
+CSS3: Styling, including animated progress bar and circular score chart (styles.css)
+
+JavaScript:
+
+Voice input via webkitSpeechRecognition API
+
+Progress animations during resume upload
+
+⚙️ Backend
+Python
+
+Web framework: Flask
+
+Resume parsing: PyPDF2 (for extracting text from PDFs)
+
+Audio transcription: speech_recognition
+
+Semantic similarity and scoring: sentence_transformers + transformers
+
+File management: os, werkzeug.utils.secure_filename
+
+📦 Python Libraries Used
+Flask – Web application backend
+
+PyPDF2 – For parsing PDF resumes
+
+speech_recognition – Converts voice/audio input into text
+
+sentence_transformers – Semantic similarity scoring
+
+torch – Required for sentence_transformers
+
+werkzeug – Handles file uploads securely
+
+random, re – Core Python utilities
+

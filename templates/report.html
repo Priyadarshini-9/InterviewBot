@@ -1,0 +1,230 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interview Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="report-container">
+        <h1>Interview Report</h1>
+        
+        <div class="score-section">
+            <svg class="progress-ring" width="160" height="160">
+                <circle class="progress-ring__circle-bg" cx="80" cy="80" r="70" />
+                <circle class="progress-ring__circle" cx="80" cy="80" r="70"
+                    stroke-dasharray="439.6"
+                    stroke-dashoffset="{{ 439.6 - (score/100)*439.6 }}" />
+                <text x="50%" y="50%" text-anchor="middle" dy=".3em" class="score-text">{{ score }}%</text>
+            </svg>
+            <p>Score based on your answers</p>
+        </div>
+
+        <h2>Your Answers</h2>
+        <div class="qa-list">
+            {% for item in qa %}
+                <div class="qa-block">
+                    <p><strong>Q{{ loop.index }}: {{ item.question }}</strong></p>
+                    <p>A: {{ item.answer }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html> -->
+
+
+<!-- finally <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interview Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="report-container">
+        <h1>Interview Evaluation Report</h1>
+
+        <div class="score-section">
+            <svg class="progress-ring" width="160" height="160">
+                <circle class="progress-ring__circle-bg" cx="80" cy="80" r="70" />
+                <circle class="progress-ring__circle" cx="80" cy="80" r="70"
+                    stroke-dasharray="439.8"
+                    stroke-dashoffset="{{ 439.8 - (score/100)*439.8 }}" />
+                <text x="50%" y="50%" text-anchor="middle" dy=".3em" class="score-text">{{ score }}%</text>
+            </svg>
+            <p>Score based on your answers</p>
+        </div>
+
+        <h2>Your Answers & Feedback</h2>
+        <div class="qa-list">
+            {% for item in qa %}
+                <div class="qa-block">
+                    <p><strong>Q{{ loop.index }}: {{ item.question }}</strong></p>
+                    <p><u>Your Answer:</u> {{ item.answer }}</p>
+                    <pre style="white-space: pre-wrap; color: #2c3e50;">{{ item.feedback }}</pre>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluation Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='chart.min.js') }}"></script>
+    <style>
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        .chart-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Candidate Evaluation Report</h1>
+
+        <!-- ✅ Section 1: Written Evaluation -->
+        <div class="section">
+            <h2>Section 1: Overall Performance Summary (Written Evaluation)</h2>
+            <p><strong>Candidate:</strong> Priyadarshini S</p>
+            <p><strong>Date of Evaluation:</strong> 29th July 2025</p>
+            <p><strong>Evaluation Scope:</strong> Technical and Conceptual Understanding (Python, SQL, Azure, Excel, DevOps)</p>
+
+            <p><strong>✨ Evaluator's Comments:</strong></p>
+            <p>Priyadarshini demonstrates strong foundational knowledge across multiple technical domains. Her answers reflect good syntax-level understanding, especially in Python and SQL. However, more focus on explaining the why behind concepts and adding real-world examples will enhance the quality of communication and conceptual grasp. With consistent exposure to practical scenarios and confidence in delivery, she is well-positioned to excel in technical interviews.</p>
+
+            <ul>
+                <li>✅ Excellent clarity in Excel and DevOps answers.</li>
+                <li>✅ Correct syntax used in list comprehensions and stored procedures.</li>
+                <li>📌 Needs improvement in connecting concepts to real-world usage.</li>
+                <li>📌 Minor over-reliance on textbook definitions in some answers.</li>
+            </ul>
+        </div>
+
+        <!-- ✅ Section 2: Charts -->
+        <div class="section">
+            <h2>Section 2: Visual Analytics Dashboard</h2>
+
+            <!-- Radar Chart -->
+            <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="chart-container">
+                <canvas id="barChart"></canvas>
+            </div>
+
+            <!-- Pie Chart -->
+            <div class="chart-container">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Radar Chart – Concept Mastery
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Python Concepts', 'SQL', 'Excel Functions', 'DevOps/Azure', 'Problem Explanation'],
+                datasets: [{
+                    label: 'Score (out of 10)',
+                    data: [8, 7, 9, 8, 6],
+                    backgroundColor: 'rgba(46, 134, 222, 0.2)',
+                    borderColor: 'rgba(46, 134, 222, 1)',
+                    pointBackgroundColor: 'rgba(46, 134, 222, 1)'
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                }
+            }
+        });
+
+        // Bar Chart – Strength vs Improvement Areas
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Syntax Knowledge', 'Real-world Mapping', 'Explanation Skill', 'Confidence Level'],
+                datasets: [{
+                    label: 'Performance Level',
+                    data: [9, 5, 6, 8],
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.6)',
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(255, 205, 86, 0.6)',
+                        'rgba(153, 102, 255, 0.6)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const labelMap = {
+                                    0: 'Syntax Knowledge',
+                                    1: 'Real-world Mapping',
+                                    2: 'Explanation Skill',
+                                    3: 'Confidence Level'
+                                };
+                                return labelMap[context.dataIndex] + ': ' + context.raw;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                }
+            }
+        });
+
+        // Pie Chart – Answer Accuracy
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Correct Answers', 'Partially Correct', 'Needs Improvement'],
+                datasets: [{
+                    data: [70, 25, 5],
+                    backgroundColor: [
+                        'rgba(40, 180, 99, 0.7)',
+                        'rgba(241, 196, 15, 0.7)',
+                        'rgba(231, 76, 60, 0.7)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+</body>
+</html>

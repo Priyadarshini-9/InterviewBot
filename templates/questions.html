@@ -1,0 +1,168 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Questions</title>
+</head>
+<body>
+    <h2>Job Role: {{ job_role }}</h2>
+    <h3>Skills Found in Resume:</h3>
+    <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Generated Interview Questions:</h3>
+    <form method="POST" action="/submit_answers">
+        {% for question in questions %}
+            <div>
+                <p><strong>{{ loop.index }}. {{ question }}</strong></p>
+                <textarea name="answer{{ loop.index }}" rows="3" cols="80" placeholder="Type your answer or use mic..."></textarea><br>
+
+                Voice recording button -->
+                <!-- <button type="button" onclick="startRecognition({{ loop.index }})">🎤 Speak</button>
+                <p id="transcript{{ loop.index }}" style="color: green;"></p>
+                <input type="hidden" name="voice_answer{{ loop.index }}" id="voice_answer{{ loop.index }}">
+            </div>
+            <hr>
+        {% endfor %}
+        <button type="submit">Submit Answers</button>
+    </form>
+
+    <script>
+        function startRecognition(index) {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert('Speech Recognition not supported. Use Chrome browser.');
+                return;
+            }
+
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                document.getElementById('transcript' + index).innerText = 'Listening...';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const confidence = event.results[0][0].confidence;
+
+                document.getElementById('transcript' + index).innerText =
+                    `"${transcript}" (Confidence: ${Math.round(confidence * 100)}%)`;
+
+                document.getElementById('voice_answer' + index).value = transcript;
+
+                // Future: You could analyze confidence, fluency here.
+            };
+
+            recognition.onerror = (event) => {
+                alert('Error occurred: ' + event.error);
+            };
+
+            recognition.start();
+        }
+    </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interview Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        textarea {
+            width: 100%;
+            font-size: 1em;
+        }
+        button {
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+        }
+        #submit-btn {
+            padding: 10px 20px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <h2>Job Role: {{ job_role }}</h2>
+
+    <h3>Skills Found in Resume:</h3>
+    <ul>
+        {% for skill in skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Generated Interview Questions:</h3>
+    <form method="POST" action="/submit_answers" onkeypress="return event.key !== 'Enter';">
+        {% for question in questions %}
+            <div class="question-block">
+                <p><strong>{{ loop.index }}. {{ question }}</strong></p>
+
+                <label for="answer{{ loop.index }}">Your Answer:</label><br>
+                <textarea id="answer{{ loop.index }}" name="{{ question }}" rows="3" placeholder="Type your answer or use mic..."></textarea><br>
+
+                <button type="button" onclick="startRecognition({{ loop.index }})">🎤 Speak</button>
+                <button type="button" onclick="stopRecognition()">⏹ Stop</button>
+
+                <p id="transcript{{ loop.index }}" style="color: green;"></p>
+            </div>
+            <hr>
+        {% endfor %}
+
+        <button id="submit-btn" type="submit">Submit Answers</button>
+    </form>
+
+    <script>
+        let recognition;
+
+        function startRecognition(index) {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert('Speech Recognition not supported. Use Chrome browser.');
+                return;
+            }
+
+            recognition = new webkitSpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                document.getElementById('transcript' + index).innerText = '🎙️ Listening...';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const confidence = event.results[0][0].confidence;
+
+                document.getElementById('transcript' + index).innerText =
+                    `"${transcript}" (Confidence: ${Math.round(confidence * 100)}%)`;
+
+                document.getElementById('answer' + index).value = transcript;
+            };
+
+            recognition.onerror = (event) => {
+                alert('Error occurred: ' + event.error);
+            };
+
+            recognition.start();
+        }
+
+        function stopRecognition() {
+            if (recognition) {
+                recognition.stop();
+            }
+        }
+    </script>
+</body>
+</html>
